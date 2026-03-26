@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>ARC Raiders 玩家網誌</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "微軟正黑體";
+    color: white;
+
+    /* 背景圖 */
+    background: url("圖檔.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* 半透明遮罩 */
+.overlay {
+    background-color: rgba(0,0,0,0.75);
+    min-height: 100vh;
+}
+
+/* 標題 */
+header {
+    text-align: center;
+    padding: 40px;
+}
+header h1 {
+    font-size: 40px;
+    color: #38bdf8;
+}
+
+/* 內容容器 */
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+/* 文章卡片 */
+.post {
+    background: rgba(17,24,39,0.9);
+    margin: 30px 0;
+    padding: 25px;
+    border-radius: 15px;
+
+    /* 動畫初始 */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s;
+}
+
+/* 出現動畫 */
+.post.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: #38bdf8;
+}
+
+/* 留言區 */
+.comment-box {
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: #38bdf8;
+    border: none;
+    color: black;
+    cursor: pointer;
+}
+
+/* 留言顯示 */
+.comment {
+    background: #1e293b;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #94a3b8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header>
+    <h1>ARC Raiders 玩家網誌</h1>
+    <p>末日生存 × 機械入侵</p>
+</header>
+
+<div class="container">
+
+<div class="post">
+    <h2>遊戲介紹</h2>
+    <p>
+        ARC Raiders 是一款未來科幻射擊遊戲，
+        玩家需要在被機械生命體入侵的地球中生存，
+        並前往地表收集資源。
+    </p>
+</div>
+
+<div class="post">
+    <h2>遊戲玩法</h2>
+    <ul>
+        <li>PvPvE戰鬥</li>
+        <li>限時探索</li>
+        <li>撤離機制（成功才算贏）</li>
+        <li>死亡會掉裝</li>
+    </ul>
+</div>
+
+<div class="post">
+    <h2>我的心得</h2>
+    <p>
+        這款遊戲最刺激的地方在於「撿到裝備之後的壓力」，
+        隨時可能被其他玩家擊敗，讓人非常緊張！
+    </p>
+</div>
+
+<!-- 留言區 -->
+<div class="post">
+    <h2>留言區</h2>
+
+    <div class="comment-box">
+        <textarea id="commentInput" placeholder="寫下你的留言..."></textarea>
+        <button onclick="addComment()">送出留言</button>
+
+        <div id="commentList"></div>
+    </div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 ARC Raiders Blog</p>
+</footer>
+
+</div>
+
+<!-- 動畫 + 留言功能 -->
+<script>
+
+// 滑動出現動畫
+window.addEventListener("scroll", () => {
+    document.querySelectorAll(".post").forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) {
+            el.classList.add("show");
+        }
+    });
+});
+
+// 留言功能（前端版）
+function addComment() {
+    let input = document.getElementById("commentInput");
+    let list = document.getElementById("commentList");
+
+    if (input.value.trim() === "") return;
+
+    let div = document.createElement("div");
+    div.className = "comment";
+    div.textContent = input.value;
+
+    list.appendChild(div);
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARC Raiders 世界觀</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "微軟正黑體", sans-serif;
+  background: #0a0a0a;
+  color: white;
+}
+
+/* 導覽列 */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.7);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1000;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+/* 首頁 */
+.hero {
+  height: 100vh;
+  background: url("圖檔.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  font-weight: bold;
+  text-shadow: 0 0 20px black;
+}
+
+/* 區塊 */
+.section {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+/* 時間軸容器 */
+.timeline {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.timeline-item {
+  min-width: 300px;
+  margin: 20px;
+  padding: 20px;
+  background: #1a1a1a;
+  border-radius: 15px;
+  scroll-snap-align: center;
+  transition: 0.5s;
+}
+
+.timeline-item:hover {
+  transform: scale(1.1);
+  background: #ff6a00;
+}
+
+/* 卡片 */
+.card {
+  margin: 20px auto;
+  max-width: 800px;
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* 按鈕 */
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff6a00;
+  color: white;
+  cursor: pointer;
+}
+
+/* footer */
+footer {
+  padding: 20px;
+  text-align: center;
+  background: black;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 導覽列 -->
+<div class="navbar">
+  <div>ARC Raiders</div>
+  <div>
+    <a href="#story">世界觀</a>
+    <a href="#timeline">時代</a>
+  </div>
+</div>
+
+<!-- 首頁 -->
+<div class="hero">
+  ARC RAIDERS
+</div>
+
+<!-- 世界觀 -->
+<div id="story" class="section">
+  <h2>世界觀介紹</h2>
+  <div class="card">
+    <p>
+      在末日之後，人類被迫躲入地下生存。天空中降臨的機械生命體「ARC」
+      不斷威脅著世界，而勇敢的掠手們則冒險前往地表，尋找資源與希望。
+    </p>
+  </div>
+</div>
+
+<!-- 時間軸 -->
+<div id="timeline" class="section">
+  <h2>五大時代</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h3>大崩潰</h3>
+      <p>大崩潰發生在遙遠的過去，是人類文明幾乎被摧毀的時代。
+當時地球遭遇了極端災難，包括洪水、火災與地震頻繁發生，整個世界彷彿被刻意清除。
+
+大部分人類滅亡，只剩少數零散社群倖存，而舊世界的歷史也幾乎消失，只留下少數遺跡。例如銹帶地區被沙丘掩埋的港口城市，便是舊文明的證明。</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>大撤離</h3>
+      <p>大撤離與大崩潰同時發生，但代表的是「逃離」。
+
+在世界毀滅之際，一小群人成功搭上高科技裝置離開地球，進入太空。這段歷史被稱為「離巢」。
+
+如今的太空港遺跡，象徵著當年人類科技的巔峰，也提醒著現代人，那個高度文明的時代早已消失。</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>日出時代</h3>
+      <p>在末日之後，倖存的人類長期生活在地下，直到某一天地表環境逐漸恢復，迎來「日出時代」。
+
+這個時期：生態開始復原、舊科技逐漸被重新利用、社會開始重建。然而，這段復興並沒有持續太久。</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>第一波</h3>
+      <p>就在世界逐漸恢復時，新的災難降臨——來自天空的機械入侵。這些被稱為 ARC 的殺戮機器突然出現，摧毀人類的進步與希望。人類再次被迫回到地下生活。「第一波」的創傷深深影響了後世，成為所有倖存者共同的恐懼記憶。</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>第二波</h3>
+      <p>這也是遊戲的主要時代。人類仍然躲在地下，但 ARC 的入侵更加嚴重，且機器變得更先進、更危險。在這樣的世界中，出現了一群被稱為「掠手」的冒險者，他們冒著生命危險前往地表，尋找資源與機會。</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  © ARC Raiders Fan Website
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>ARC Raiders 敵人圖鑑</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "微軟正黑體";
+    background: #0b0f1a;
+    color: white;
+}
+
+/* 版面 */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* 左側 */
+.sidebar {
+    width: 30%;
+    background: #020617;
+    overflow-y: auto;
+    border-right: 2px solid #38bdf8;
+}
+
+/* 分類按鈕 */
+.filters {
+    padding: 10px;
+    text-align: center;
+}
+.filters button {
+    margin: 5px;
+    padding: 8px;
+    background: #38bdf8;
+    border: none;
+    cursor: pointer;
+}
+
+/* 敵人列表 */
+.enemy {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #1e293b;
+}
+.enemy:hover {
+    background: #1e293b;
+}
+
+/* 右側 */
+.content {
+    width: 70%;
+    padding: 30px;
+}
+
+/* 卡片動畫 */
+.card {
+    background: #111827;
+    padding: 20px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.5s;
+}
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 { color: #38bdf8; }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<div class="filters">
+<button onclick="filter('all')">全部</button>
+<button onclick="filter('flying')">飛行型</button>
+<button onclick="filter('ground')">地面型</button>
+<button onclick="filter('boss')">Boss</button>
+</div>
+
+<div id="enemyList"></div>
+
+</div>
+
+<div class="content">
+<div id="display" class="card show">
+<h2>ARC敵人圖鑑</h2>
+<p>點擊左側敵人查看詳細資料</p>
+</div>
+</div>
+
+</div>
+
+<script>
+
+// 敵人資料（完整版）
+const enemies = [
+
+{ name:"黃蜂", type:"flying", info:"威脅：中｜血量：110｜弱點：推進器｜群體飛行" },
+{ name:"虎頭蜂", type:"flying", info:"威脅：高｜血量：200｜弱點：後推進器｜電擊眩暈" },
+{ name:"告密者", type:"flying", info:"威脅：中｜血量：158｜弱點：推進器｜呼叫增援" },
+{ name:"火箭兵", type:"flying", info:"威脅：致命｜血量：1100｜弱點：推進器｜導彈攻擊" },
+{ name:"偵察機", type:"flying", info:"威脅：高｜血量：80｜弱點：推進器｜標記玩家" },
+
+{ name:"泡泡", type:"ground", info:"威脅：中｜血量：20｜自爆攻擊" },
+{ name:"火球", type:"ground", info:"威脅：中｜血量：20｜弱點：核心｜噴火" },
+{ name:"ARC觀測員", type:"ground", info:"威脅：低｜血量：257｜弱點：核心｜衝撞" },
+{ name:"哨衛", type:"ground", info:"威脅：高｜血量：300｜弱點：黃色核心｜遠程鎖定" },
+{ name:"炮塔", type:"ground", info:"威脅：中｜血量：80｜持續掃射" },
+{ name:"粉碎機", type:"ground", info:"威脅：高｜血量：480｜弱點：推進器｜霰彈爆炸" },
+{ name:"跳躍者", type:"ground", info:"威脅：致命｜血量：1100｜弱點：關節/眼睛｜高速撲擊" },
+{ name:"埤蟲", type:"ground", info:"威脅：低｜血量：10｜群體撲擊" },
+{ name:"堡壘", type:"ground", info:"威脅：致命｜血量：2050｜弱點：關節｜重機槍" },
+{ name:"投彈手", type:"ground",info:"威脅：致命｜血量：2670｜弱點：後部/關節｜範圍攻擊" },
+
+{ name:"女王", type:"boss", info:"威脅：極端｜血量：33864｜弱點：核心｜多技能" },
+{ name:"女族長", type:"boss", info:"威脅：極端｜血量：34444｜弱點：核心｜召喚+護盾" }
+
+];
+
+// 顯示列表
+function renderList(type="all") {
+    const list = document.getElementById("enemyList");
+    list.innerHTML = "";
+
+    enemies
+    .filter(e => type==="all" || e.type===type)
+    .forEach(e => {
+        const div = document.createElement("div");
+        div.className = "enemy";
+        div.textContent = e.name;
+        div.onclick = () => showEnemy(e);
+        list.appendChild(div);
+    });
+}
+
+// 顯示詳細資料
+function showEnemy(enemy) {
+    const display = document.getElementById("display");
+    display.classList.remove("show");
+
+    setTimeout(() => {
+        display.innerHTML = `
+            <h2>${enemy.name}</h2>
+            <p>${enemy.info}</p>
+        `;
+        display.classList.add("show");
+    }, 200);
+}
+
+// 篩選
+function filter(type) {
+    renderList(type);
+}
+
+// 初始化
+renderList();
+
+</script>
+
+</body>
+</html>
